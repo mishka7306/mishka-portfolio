@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mishka KM — Full-Stack Developer specializing in Laravel, APIs, and responsive web interfaces.">
+  <title>Mishka KM | Full-Stack Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #f7f5ef;
+      --paper: #fffefa;
+      --green: #183d32;
+      --green-2: #285747;
+      --gold: #b28b4c;
+      --ink: #202923;
+      --muted: #68736c;
+      --line: #e7e2d7;
+      --soft: #eeeee5;
+      --shadow: 0 18px 50px rgba(24, 61, 50, .08);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: 'Inter', sans-serif; line-height: 1.7; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: 0 auto; }
+    .nav { position: sticky; top: 0; z-index: 20; background: rgba(247,245,239,.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(231,226,215,.85); }
+    .nav-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--green); font-weight: 700; letter-spacing: .08em; font-size: .9rem; }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: .82rem; font-weight: 600; color: #536159; }
+    .nav-links a:hover { color: var(--gold); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--paper); color: var(--green); border-radius: 8px; padding: 8px 11px; font: inherit; }
+    .hero { padding: 84px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 70px; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 700; }
+    h1,h2,h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; line-height: 1.15; color: var(--green); }
+    h1 { font-size: clamp(3rem, 6vw, 5.4rem); letter-spacing: -.045em; margin: 15px 0 12px; }
+    .hero-title { font-size: clamp(1.05rem, 2vw, 1.3rem); color: var(--green-2); font-weight: 600; margin-bottom: 18px; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 4px; font-size: .85rem; font-weight: 700; transition: .2s ease; }
+    .btn-primary { background: var(--green); color: white; border: 1px solid var(--green); }
+    .btn-primary:hover { background: var(--green-2); transform: translateY(-2px); }
+    .btn-quiet { border: 1px solid #cfc8b9; color: var(--green); }
+    .btn-quiet:hover { border-color: var(--gold); color: var(--gold); }
+    .photo-frame { position: relative; max-width: 340px; width: 100%; justify-self: end; padding: 13px; border: 1px solid #d8c9a9; background: #f1eee5; box-shadow: var(--shadow); }
+    .photo-placeholder { min-height: 390px; display: grid; place-items: center; text-align: center; background: linear-gradient(145deg, #e9e8dc, #dfe5dc); color: var(--green); padding: 24px; }
+    .photo-placeholder strong { display: block; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+    .photo-placeholder small { display: block; margin-top: 8px; color: #647269; font-size: .75rem; }
+    .photo-note { position: absolute; right: -15px; bottom: 28px; background: var(--green); color: #fff; padding: 10px 14px; font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; }
+    .stats { background: var(--green); color: white; padding: 28px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .stat { text-align: center; border-right: 1px solid rgba(255,255,255,.18); }
+    .stat:last-child { border: 0; }
+    .stat strong { display: block; color: #e0c28b; font: 600 2.2rem 'Playfair Display',serif; }
+    .stat span { font-size: .75rem; color: #e0e7e1; letter-spacing: .08em; text-transform: uppercase; }
+    section { padding: 86px 0; }
+    .section-head { max-width: 650px; margin-bottom: 38px; }
+    .section-head h2 { font-size: clamp(2rem,4vw,3rem); margin: 9px 0 12px; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .about-grid { display: grid; grid-template-columns: .7fr 1.3fr; gap: 70px; align-items: start; }
+    .about-aside { border-left: 2px solid var(--gold); padding: 8px 0 8px 22px; color: var(--green); font: 500 1.35rem/1.5 'Playfair Display',serif; }
+    .about-copy { color: var(--muted); }
+    .about-copy p:first-child { margin-top: 0; }
+    .skills-section { background: #efeee7; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .skill-card { background: var(--paper); border: 1px solid var(--line); padding: 25px; min-height: 185px; }
+    .skill-icon { width: 36px; height: 36px; border: 1px solid #d9c9a7; color: var(--gold); display: grid; place-items: center; border-radius: 50%; font-size: .9rem; }
+    .skill-card h3 { font-size: 1.25rem; margin: 17px 0 8px; }
+    .skill-card p { color: var(--muted); font-size: .85rem; margin: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 28px; }
+    .chip { border: 1px solid #d9d4c8; color: #4f5d54; background: rgba(255,255,255,.55); padding: 7px 12px; border-radius: 2px; font-size: .75rem; font-weight: 600; }
+    .timeline { position: relative; margin-left: 8px; padding-left: 32px; border-left: 1px solid #d8c9a9; }
+    .timeline-item { position: relative; padding: 0 0 34px; }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-item:before { content: ''; position: absolute; left: -39px; top: 7px; width: 12px; height: 12px; border-radius: 50%; background: var(--gold); border: 3px solid var(--ivory); box-shadow: 0 0 0 1px var(--gold); }
+    .timeline-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .timeline h3 { margin: 0; font-size: 1.35rem; }
+    .date { color: var(--gold); font-size: .77rem; font-weight: 700; letter-spacing: .04em; }
+    .company { color: var(--green-2); font-weight: 600; font-size: .88rem; margin: 5px 0 9px; }
+    .timeline p { color: var(--muted); font-size: .88rem; max-width: 800px; margin: 0; }
+    .work-section { background: #efeee7; }
+    .work-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .work-card { background: var(--paper); border: 1px solid var(--line); display: flex; flex-direction: column; min-height: 290px; }
+    .work-top { padding: 22px 22px 12px; }
+    .work-number { color: var(--gold); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+    .work-card h3 { font-size: 1.35rem; margin: 10px 0; }
+    .work-card p { color: var(--muted); font-size: .84rem; margin: 0; }
+    .work-bottom { margin-top: auto; border-top: 1px solid var(--line); padding: 15px 22px; color: #66736a; font-size: .72rem; }
+    .education { padding-top: 10px; }
+    .education-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .education-card { background: var(--paper); border: 1px solid var(--line); padding: 22px; }
+    .education-card h3 { font-size: 1.15rem; margin: 0 0 7px; }
+    .education-card p { color: var(--muted); margin: 0; font-size: .85rem; }
+    .languages { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .language { color: var(--green); background: #e9e9df; padding: 8px 13px; font-size: .78rem; }
+    .contact { background: var(--green); color: white; padding: 66px 0; }
+    .contact-inner { display: flex; justify-content: space-between; align-items: center; gap: 35px; }
+    .contact h2 { color: white; font-size: clamp(2rem,4vw,3rem); margin: 8px 0; }
+    .contact p { color: #d6e0d9; margin: 0; }
+    .contact .eyebrow { color: #e0c28b; }
+    .contact-links { display: flex; flex-direction: column; gap: 9px; font-size: .85rem; color: #f2f1e9; }
+    .contact-links a:hover { color: #e0c28b; }
+    footer { padding: 20px 0; color: #7a837c; font-size: .72rem; }
+    footer .wrap { display: flex; justify-content: space-between; gap: 15px; }
+    .edit { color: #98733b; font-weight: 700; }
+    @media (max-width: 800px) {
+      .hero-grid { grid-template-columns: 1fr .72fr; gap: 30px; }
+      .photo-placeholder { min-height: 310px; }
+      .skill-grid,.work-grid { grid-template-columns: repeat(2,1fr); }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 32px, 520px); }
+      .nav-inner { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; padding: 18px 22px 22px; background: var(--ivory); border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 15px; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 58px 0 55px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .photo-frame { justify-self: start; max-width: 100%; width: 250px; }
+      .photo-placeholder { min-height: 250px; }
+      .photo-note { right: -12px; }
+      .stats-grid { gap: 8px; }
+      .stat strong { font-size: 1.8rem; }
+      .stat span { font-size: .62rem; }
+      section { padding: 62px 0; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .skill-grid,.work-grid,.education-grid { grid-template-columns: 1fr; }
+      .skill-card { min-height: auto; }
+      .contact-inner { align-items: flex-start; flex-direction: column; }
+      footer .wrap { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#home">MISHKA KM<span></span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" onclick="const n=document.querySelector('.nav-links'); const o=n.classList.toggle('open'); this.setAttribute('aria-expanded',o)">Menu</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#skills">What I do</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Portfolio · 2026</div>
+          <h1>MISHKA KM</h1>
+          <div class="hero-title">Full-Stack Developer</div>
+          <p class="hero-copy">I build responsive web experiences and work across backend integrations and frontend interfaces. My experience includes Laravel development, RESTful APIs, SOAP integrations, and airline booking and seat map systems.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#contact">Get in touch <span aria-hidden="true">&nbsp;↗</span></a>
+            <a class="btn btn-quiet" href="#work">Explore selected work</a>
+          </div>
+        </div>
+        <div class="photo-frame">
+          <div class="photo-placeholder">
+            <div><strong>Photo goes here</strong><small class="edit">[add photo]</small></div>
+          </div>
+          <div class="photo-note">Full-Stack Developer</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>03</strong><span>Professional roles</span></div>
+        <div class="stat"><strong>03</strong><span>Featured projects</span></div>
+        <div class="stat"><strong>02</strong><span>Education credentials</span></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A little about me</div>
+          <h2>Bridging backend logic with thoughtful interfaces.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="about-aside">Curious by nature. Focused on building useful, responsive web applications.</div>
+          <div class="about-copy">
+            <p>I’m a Full-Stack Developer specializing in Laravel and modern frontend technologies. I work with RESTful APIs, complex SOAP integrations, database relationships, and responsive interfaces built with HTML, CSS, JavaScript, Bootstrap, and jQuery.</p>
+            <p>My experience also includes debugging API responses, integrating SSR and seat map systems, improving application performance, and supporting smooth communication between backend and frontend components.</p>
+            <p>Alongside development, I bring technical support experience in troubleshooting software, hardware, and network issues for end-users.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills-section" id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Capabilities</div>
+          <h2>What I do</h2>
+          <p>Development and technical skills listed in my CV.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card"><div class="skill-icon">01</div><h3>Backend development</h3><p>Laravel and PHP development, RESTful APIs, SOAP integrations, database relationships, and API response debugging.</p></article>
+          <article class="skill-card"><div class="skill-icon">02</div><h3>Frontend interfaces</h3><p>Responsive, user-friendly interfaces using HTML, CSS, JavaScript, Bootstrap, jQuery, and React.js.</p></article>
+          <article class="skill-card"><div class="skill-icon">03</div><h3>Integration & support</h3><p>Airline booking API and seat map integrations, troubleshooting, system monitoring, and end-user support.</p></article>
+          <article class="skill-card"><div class="skill-icon">04</div><h3>Technical Support & Troubleshooting</h3><p>Resolving software, hardware, and network issues.Providing step-by-step troubleshooting guidance,monitoring system performance, implementingproactive solutions, and managing support ticketsthrough email, phone, and remote support tools.</p></article>
+
+        </div>
+        <div class="chips" aria-label="Tools and technologies">
+          <span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">React.js</span><span class="chip">Angular</span><span class="chip">Express</span><span class="chip">Node.js</span><span class="chip">Bootstrap</span><span class="chip">jQuery</span><span class="chip">SOAP API</span><span class="chip">MongoDB</span><span class="chip">PostgreSQL</span><span class="chip">MySQL</span><span class="chip">Redux</span><span class="chip">VS Code</span><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Docker</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Career path</div>
+          <h2>Experience</h2>
+          <p>Professional experience across full-stack development, technical support, and software development.</p>
+        </div>
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-top"><h3>Full Stack Developer</h3><span class="date">Jun 2025 – Present</span></div>
+            <div class="company">Kiwi Soft Innovation Lab</div>
+            <p>Designed and developed responsive websites; worked with SOAP APIs to retrieve and display database information; integrated third-party airline booking APIs and seat map systems; debugged API response handling and collaborated with the frontend team.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-top"><h3>Technical Support Analyst</h3><span class="date">Oct 2024 – Jun 2025</span></div>
+            <div class="company">Etlab Infotech Private Limited</div>
+            <p>Resolved software, hardware, and network issues; provided step-by-step troubleshooting guidance; monitored system performance; and managed support tickets through email, phone, and remote support tools.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-top"><h3>Software Developer Intern</h3><span class="date">Mar 2024 – Apr 2024</span></div>
+            <div class="company">Luminar Technohub</div>
+            <p>Collaborated with senior developers on React.js and Node.js web applications, built responsive interfaces with HTML, CSS, and Bootstrap, fixed bugs, and participated in code reviews and technical documentation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects & contributions</h2>
+          <p>Three anonymised project summaries based on the work described in my CV.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-top"><div class="work-number">PROJECT 01</div><h3>Airline booking integration</h3><p>Developed flight-booking functionality with Laravel and PHP. Integrated SOAP APIs for flight availability, fare retrieval, and booking operations, including passenger management, booking confirmation, PNR retrieval, and one-way and round-trip workflows.</p></div>
+            <div class="work-bottom">PHP · Laravel · MySQL · SOAP API · JavaScript · Bootstrap</div>
+          </article>
+          <article class="work-card">
+            <div class="work-top"><div class="work-number">PROJECT 02</div><h3>Streaming interface clone</h3><p>Built a responsive streaming-platform clone with React.js, including search, user profiles, and video playback features. Used component-based architecture and deployed it through GitHub Pages via GitHub Actions.</p></div>
+            <div class="work-bottom">React.js · CSS · JavaScript</div>
+          </article>
+          <article class="work-card">
+            <div class="work-top"><div class="work-number">PROJECT 03</div><h3>State-managed counter</h3><p>Developed a counter application demonstrating state management with Redux, using modular components to support reusability and maintainability.</p></div>
+            <div class="work-bottom">React.js · Redux</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">Learning</div>
+          <h2>Education</h2>
+        </div>
+        <div class="education-grid">
+          <article class="education-card"><h3>MEARN Full Stack Development</h3><p>Luminar Technolab · 2023 – 2024</p></article>
+          <article class="education-card"><h3>Bachelor of Computer Applications</h3><p>Chinmaya Arts & Science College For Women · 2020 – 2023</p></article>
+        </div>
+        <div class="languages">
+          <span class="language">English · Read, Write, Speak</span>
+          <span class="language">Hindi · Read, Write</span>
+          <span class="language">Malayalam · Read, Write, Speak</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-inner">
+        <div><div class="eyebrow">Let's connect</div><h2>Get in touch.</h2><p>Open to conversations about development opportunities.</p></div>
+        <div class="contact-links">
+          <a href="mailto:mishka7306@gmail.com">mishka7306@gmail.com</a>
+          <a href="tel:+917306375886">+91 7306375886</a>
+<a href="https://www.linkedin.com/in/mishka-km-465722285/" target="_blank">
+    LinkedIn Profile ↗
+</a>       
+<a href="https://github.com/" target="_blank">
+    GitHub Profile ↗
+</a>        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap"><span>© 2026 Mishka KM</span><span>Designed with clarity and purpose.</span></div></footer>
+  <script>
+    document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.remove('open');
+      document.querySelector('.menu-toggle').setAttribute('aria-expanded', 'false');
+    }));
+  </script>
+</body>
+</html>
