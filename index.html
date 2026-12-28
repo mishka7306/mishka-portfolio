@@ -113,6 +113,12 @@
       .skill-grid,.work-grid { grid-template-columns: repeat(2,1fr); }
       .about-grid { gap: 35px; }
     }
+    .profile-photo {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
     @media (max-width: 620px) {
       .wrap { width: min(100% - 32px, 520px); }
       .nav-inner { min-height: 64px; }
@@ -133,12 +139,7 @@
       .skill-card { min-height: auto; }
       .contact-inner { align-items: flex-start; flex-direction: column; }
       footer .wrap { flex-direction: column; }
-      .profile-photo {
-    width: 100%;
-    height: 390px;
-    object-fit: cover;
-    display: block;
-}
+      
     }
   </style>
 </head>
